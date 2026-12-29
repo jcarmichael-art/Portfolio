@@ -86,22 +86,9 @@
 }
 
 @media (max-width: 768px) {
-  .navBtn:active {
-    color: var(--accent);
-    transform: translateY(-4px);
-    transition: all 0.05s;
-  }
-
-  .navBtn:active::before,
-  .navBtn:active::after {
-    opacity: 1;
-    transform: translate(0, -50%);
-  }
-}
-@media (max-width: 768px) {
   /* each link's wrapper */
   *:has(> .navBtn) {
-    flex-shrink: 0;
+    flex: 0 0 auto !important;
     margin: 0;
     padding: 0;
     white-space: nowrap;
@@ -109,18 +96,48 @@
 
   /* the list: one swipeable row */
   *:has(> * > .navBtn) {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: safe center;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center;
     gap: 1.75em;
     width: 100%;
     min-width: 0;
     overflow-x: auto;
     box-sizing: border-box;
     margin: 0;
-    padding: 0.5rem 1.25em;
+    padding: 0.5rem 0;
     font-size: 0.85rem;
+    scrollbar-width: none;
+  }
+
+  *:has(> * > .navBtn)::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* arrows pinned to each edge */
+  *:has(> * > .navBtn)::before,
+  *:has(> * > .navBtn)::after {
+    position: sticky;
+    z-index: 1;
+    flex: 0 0 auto;
+    padding: 0 0.4rem;
+    background: var(--page-bg);
+    color: var(--textMuted);
+    opacity: 0.8;
+    font-size: 1.2rem;
+    pointer-events: none;
+  }
+
+  *:has(> * > .navBtn)::before {
+    content: "‹";
+    left: 0;
+  }
+
+  *:has(> * > .navBtn)::after {
+    content: "›";
+    right: 0;
   }
 
   /* around the list: name on top, centered */
@@ -129,12 +146,5 @@
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
-  }
-    *:has(> * > .navBtn) {
-    scrollbar-width: none;
-  }
-
-  *:has(> * > .navBtn)::-webkit-scrollbar {
-    display: none;
   }
 }
