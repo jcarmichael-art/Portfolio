@@ -15,7 +15,7 @@ export default function WorkHistory()
              ],
         },
         {
-            name: 'Basecamp Coding Academy',
+            name: 'Base Camp',
             title: 'Student, software development',
             start: 'May 2026',
             end: 'Present',
@@ -28,6 +28,7 @@ export default function WorkHistory()
     ]
 
     return (
+        
         <div id="work" className={styles.history}>
             <h2 className={styles.sectionTitle}>Work History</h2>
 

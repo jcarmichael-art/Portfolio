@@ -6,7 +6,7 @@ import styles from "./NavLink.module.css"
 export default function NavLink({ href, label}) {
     const [clicked, setClicked] = useState(false);
 
-    const openTab = label === "Github" || label === "Instagram" || label === 'Resume'
+    const openTab = label === "Github" || label === "Instagram" || label === 'Resume' || label === 'LinkedIn'
 
     return (
         <a
