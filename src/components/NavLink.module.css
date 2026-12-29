@@ -98,3 +98,43 @@
     transform: translate(0, -50%);
   }
 }
+@media (max-width: 768px) {
+  /* each link's wrapper */
+  *:has(> .navBtn) {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  /* the list: one swipeable row */
+  *:has(> * > .navBtn) {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    gap: 1.75em;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0.5rem 1.25em;
+    font-size: 0.85rem;
+  }
+
+  /* around the list: name on top, centered */
+  *:has(> * > * > .navBtn) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+    *:has(> * > .navBtn) {
+    scrollbar-width: none;
+  }
+
+  *:has(> * > .navBtn)::-webkit-scrollbar {
+    display: none;
+  }
+}
